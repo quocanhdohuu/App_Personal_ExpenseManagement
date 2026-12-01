@@ -12,7 +12,7 @@ import { WalletWithDetails } from '../../types/wallet.types';
 import { transactionService } from '../../services/transactionService';
 import { categoryService } from '../../services/categoryService';
 import { walletService } from '../../services/walletService';
-import { formatCurrency } from '../../utils/formatters';
+import { formatCurrency, getTodayLocalDateString } from '../../utils/formatters';
 import { Sparkles, ArrowDownRight, ArrowUpRight, SlidersHorizontal, Wallet as WalletIcon } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -53,7 +53,7 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
       category_id: '',
       type: 'EXPENSE',
       amount: 0,
-      transaction_date: new Date().toISOString().split('T')[0],
+      transaction_date: getTodayLocalDateString(),
       description: '',
       notes: '',
     },
@@ -93,7 +93,8 @@ export const TransactionFormModal: React.FC<TransactionFormModalProps> = ({
         });
         setDisplayAmount(initialData.amount ? initialData.amount.toLocaleString('vi-VN') : '');
       } else {
-        // Default category matching type
+        // Default category matching type & today's local date
+        setValue('transaction_date', getTodayLocalDateString());
         const firstMatchingCat = cList.find((c) => c.type === 'EXPENSE' || c.type === 'BOTH');
         if (firstMatchingCat) {
           setValue('category_id', firstMatchingCat.id, { shouldValidate: true });

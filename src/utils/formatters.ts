@@ -38,6 +38,17 @@ export function formatDate(dateString: string | Date, includeTime: boolean = fal
 }
 
 /**
+ * Trả về ngày hôm nay theo múi giờ địa phương dạng YYYY-MM-DD
+ */
+export function getTodayLocalDateString(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/**
  * Rút gọn chuỗi dài
  */
 export function truncateText(text: string, maxLength: number = 50): string {

@@ -5,7 +5,7 @@ import { Modal } from '../common/Modal';
 import { TransferFundsInput, transferFundsSchema } from '../../types/transaction.types';
 import { WalletWithDetails } from '../../types/wallet.types';
 import { walletService } from '../../services/walletService';
-import { formatCurrency } from '../../utils/formatters';
+import { formatCurrency, getTodayLocalDateString } from '../../utils/formatters';
 import { ArrowRightLeft, AlertCircle } from 'lucide-react';
 
 interface TransferFundsModalProps {
@@ -38,7 +38,7 @@ export const TransferFundsModal: React.FC<TransferFundsModalProps> = ({
       destination_wallet_id: '',
       amount: 0,
       description: 'Chuyển quỹ nội bộ',
-      transfer_date: new Date().toISOString().split('T')[0],
+      transfer_date: getTodayLocalDateString(),
     },
   });
 
@@ -53,6 +53,7 @@ export const TransferFundsModal: React.FC<TransferFundsModalProps> = ({
 
       const srcId = defaultSourceWalletId || (active[0]?.id ?? '');
       setValue('source_wallet_id', srcId);
+      setValue('transfer_date', getTodayLocalDateString());
 
       // Select different destination wallet if possible
       const other = active.find((w) => w.id !== srcId);
